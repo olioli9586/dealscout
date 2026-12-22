@@ -1277,3 +1277,15 @@ was still a draft; they marked it ready and merged it.
 
 Spend: $0.16 (the live run). Since 2026-11-10: $39.10.
 
+
+## Dependency updates (2026-12-22)
+
+- Next.js 16.2.10 → 16.5.3 (still pinned exactly), plus `npm audit fix`.
+  `npm audit` went from 7 production findings (1 critical) to 0. The critical
+  ones were in image optimization, `next/og` and `use cache`.
+- Checked: types, lint, 121 unit tests, production build, and the built app's
+  pages and `/api/mcp` over HTTP. The agent didn't change; its 107 tests pass.
+- The last four weekly evals: 15/15, 15/15, 14/15, 15/15, $0.59 to $0.72 each.
+
+**Known gap:** `orjson` 3.13.0 (through LangGraph) has 4 open advisories and
+no fixed release yet. Upgrade it in `agent/uv.lock` when one is out.
